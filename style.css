@@ -1,6 +1,6 @@
 body {
-	background-color: rgba(255,0,4,1.00);
-	color: rgba(0,223,255,1.00);
+	background-color: rgba(0,223,255,1.00);
+	color: rgba(255,0,4,1.00);
 }
 body img {
 	text-align: center;
@@ -33,11 +33,11 @@ body {
 }
 
 header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: 2.5rem 3rem 2rem;
-  border-bottom: 1px solid #1e1c1a;
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	padding: 2.5rem 3rem 2rem;
+	border-bottom: 1px solid #1e1c1a;
 }
 
 .wordmark {
@@ -201,4 +201,3 @@ footer {
 .spin {
 	text-align: center;
 }
-
