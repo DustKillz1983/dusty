@@ -1,44 +1,88 @@
-<!doctype html>
+<!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dusty's Site</title>
-<link href="style.css" rel="stylesheet" type="text/css">
-<style>
-		body{
-	color: aqua;
-	background: red;
-	font-size: xx-large;
-	text-align: center;
-		}
-	body header {
-	font-size: 100px;
-}
-    body nav {
-	color: rgba(255,0,4,1.00);
-}
-    body nav a {
-	color: rgba(255,0,4,1.00);
-	left: 50%;
-}
-    .img-fluid {
-	padding-left: 100px;
-	padding-top: 50px;
-}
-</style>
+  <title>Inside</title>
+  <style>
+    body { background:#b30000; font-family:Arial; }
+    h1 { color:aqua; text-align:center; }
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));
+      gap:15px;
+      padding:20px;
+      max-width:1200px;
+      margin:0 auto;
+    }
+    .photo {
+      border:3px solid aqua;
+      border-radius:10px;
+      overflow:hidden;
+      cursor:pointer;
+      transition:transform 0.3s;
+    }
+    .photo:hover { transform:scale(1.05); border-color:white; }
+    .photo img {
+      width:100%;
+      height:160px;
+      object-fit:cover;
+      display:block;
+    }
+    #loadMore {
+      display:block;
+      margin:20px auto 40px;
+      background:aqua;
+      color:#b30000;
+      border:none;
+      padding:14px 36px;
+      font-size:18px;
+      font-weight:bold;
+      border-radius:30px;
+      cursor:pointer;
+    }
+    #lightbox {
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.9);
+      justify-content:center;
+      align-items:center;
+      z-index:99;
+    }
+    #lightbox img { max-width:92%; max-height:92%; border:4px solid aqua; border-radius:10px; }
+  </style>
 </head>
-
 <body>
-<header>
-	
-	Dustin Williams</header>
-<nav style="background:aqua; padding:15px; text-align:center;"> <a href="index.html" style="color: rgba(255,0,4,1); text-decoration: none; margin: 0 20px;">Home</a> <a href="contact.html" style="color: rgba(255,0,4,1); text-decoration: none; margin: 0 20px;">Vacations</a> <a href="contact.html" style="color: rgba(255,0,4,1); text-decoration: none; margin: 0 20px;">Interests&nbsp;</a><a href="contact.html" style="color: rgba(255,0,4,1); text-decoration: none; margin: 0 20px;">Rides&nbsp;</a><a href="dcs.html" style="color: rgba(255,0,4,1); text-decoration: none; margin: 0 20px;">DCS</a><a href="contact.html" style="color: rgba(255,0,4,1); text-decoration: none; margin: 0 20px;">Contact</a> </nav>
-<h2 class="text-center">Biltmore Mansion</h2>
-<div>Pick A Vacation</div>
-	<a href="inside.html" style="display:inline-block; background:aqua; color:red; padding:12px 28px; border-radius:8px; text-decoration:none; font-family:Arial; box-shadow:0 5px 0 black;" onmousedown="this.style.transform='translateY(4px)'; this.style.boxShadow='0 1px 0 aqua'" onmouseup="this.style.transform=''; this.style.boxShadow='0 5px 0 aqua'">Inside</a>
-	
-	<a href="gardens.html" style="display:inline-block; background:aqua; color:red; padding:12px 28px; border-radius:8px; text-decoration:none; font-family:Arial; box-shadow:0 5px 0 black;" onmousedown="this.style.transform='translateY(4px)'; this.style.boxShadow='0 1px 0 black'" onmouseup="this.style.transform=''; this.style.boxShadow='0 5px 0 #1e7e34'">Gardens</a>
+
+  <h1>Inside</h1>
+  <div class="gallery" id="gallery"></div>
+  <button id="loadMore">Load More Pictures</button>
+  <div id="lightbox" onclick="this.style.display='none'"><img id="bigPic"></div>
+
+  <script>
+    const totalPictures = 76;
+    const batchSize = 30;
+    let shown = 0;
+    const gallery = document.getElementById('gallery');
+
+    function loadBatch() {
+      const end = Math.min(shown + batchSize, totalPictures);
+      for (let i = shown + 1; i <= end; i++) {
+        const div = document.createElement('div');
+        div.className = 'photo';
+        div.innerHTML = `<img src="/dusty/Images/vacations/biltmore/inside/inside${i}.jpg" loading="lazy" style="width:100%; height:160px; object-fit:cover;">`;
+        div.onclick = () => {
+          document.getElementById('bigPic').src = `/dusty/Images/vacations/biltmore/inside/inside${i}.jpg`;
+          document.getElementById('lightbox').style.display = 'flex';
+        };
+        gallery.appendChild(div);
+      }
+      shown = end;
+      if (shown >= totalPictures) document.getElementById('loadMore').style.display = 'none';
+    }
+
+    document.getElementById('loadMore').onclick = loadBatch;
+    loadBatch();
+  </script>
+
 </body>
 </html>
