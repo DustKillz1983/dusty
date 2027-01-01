@@ -1,91 +1,60 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Inside</title>
-  <style>
-    body {
-	background-color: #FF0004;
-	font-family: Arial;
-}
-    h1 { color:aqua; text-align:center; }
-    .gallery {
-      display:grid;
-      grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));
-      gap:15px;
-      padding:20px;
-      max-width:1200px;
-      margin:0 auto;
-    }
-    .photo {
-      border:3px solid aqua;
-      border-radius:10px;
-      overflow:hidden;
-      cursor:pointer;
-      transition:transform 0.3s;
-    }
-    .photo:hover { transform:scale(1.05); border-color:white; }
-    .photo img {
-      width:100%;
-      height:160px;
-      object-fit:cover;
-      display:block;
-    }
-    #loadMore {
-      display:block;
-      margin:20px auto 40px;
-      background:aqua;
-      color:#b30000;
-      border:none;
-      padding:14px 36px;
-      font-size:18px;
-      font-weight:bold;
-      border-radius:30px;
-      cursor:pointer;
-    }
-    #lightbox {
-      display:none;
-      position:fixed;
-      inset:0;
-      background:rgba(0,0,0,0.9);
-      justify-content:center;
-      align-items:center;
-      z-index:99;
-    }
-    #lightbox img { max-width:92%; max-height:92%; border:4px solid aqua; border-radius:10px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inside Biltmore - Dusty's Website</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body{background:rgba(255,0,4,1.00);color:rgba(0,223,255,1.00);font-family:"Balsamiq Sans",cursive,sans-serif;margin:0}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:15px;max-width:1200px;margin:0 auto;padding:20px}
+  .gallery img{width:100%;height:160px;object-fit:cover;border:3px solid rgba(0,223,255,1.00);border-radius:12px;cursor:pointer;transition:transform .3s}
+  .gallery img:hover{transform:scale(1.05)}
+  .load-btn{display:block;margin:20px auto 40px;background:rgba(255,255,255,.06);color:rgba(0,223,255,1.00);font-family:inherit;font-size:20px;font-weight:700;padding:12px 32px;border:5px solid rgba(0,0,0,.3);border-radius:45px;box-shadow:8px 8px 0 rgba(0,0,0,.3);cursor:pointer}
+  .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:999;align-items:center;justify-content:center}
+  .lightbox img{max-width:92%;max-height:92%;border:4px solid rgba(0,223,255,1.00);border-radius:12px}
+</style>
 </head>
 <body>
+<header class="site-header">
+  <h1>Dusty's Website</h1>
+  <p>Inside Biltmore</p>
+</header>
+<nav class="site-nav">
+  <a class="nav-btn" href="index.html">Home</a>
+  <a class="nav-btn" href="vacations.html">Vacations</a>
+  <a class="nav-btn" href="interests.html">Interests</a>
+  <a class="nav-btn" href="dcs.html">Card Shop</a>
+  <a class="nav-btn" href="contact.html">Contact</a>
+</nav>
 
-  <h1>Inside</h1>
-  <div class="gallery" id="gallery"></div>
-  <button id="loadMore">Load More Pictures</button>
-  <div id="lightbox" onclick="this.style.display='none'"><img id="bigPic"></div>
+<div class="gallery" id="gallery"></div>
+<button class="load-btn" id="loadBtn" onclick="loadMore()">Load More Pictures</button>
+<div class="lightbox" id="lightbox" onclick="this.style.display='none'"><img id="lightboxImg"></div>
 
-  <script>
-    const totalPictures = 76;
-    const batchSize = 30;
-    let shown = 0;
+<script>
+  const totalPictures = 76;
+  const picturePath = "/dusty/images/Vacations/biltmore/inside/inside";
+  let shown = 0;
+  const batch = 30;
+  function loadMore() {
     const gallery = document.getElementById('gallery');
-
-    function loadBatch() {
-      const end = Math.min(shown + batchSize, totalPictures);
-      for (let i = shown + 1; i <= end; i++) {
-        const div = document.createElement('div');
-        div.className = 'photo';
-        div.innerHTML = `<img src="/dusty/images/Vacations/biltmore/inside/inside${i}.jpg" loading="lazy" style="width:100%; height:160px; object-fit:cover;">`;
-        div.onclick = () => {
-          document.getElementById('bigPic').src = `/dusty/images/Vacations/biltmore/inside/inside${i}.jpg`;
-          document.getElementById('lightbox').style.display = 'flex';
-        };
-        gallery.appendChild(div);
-      }
-      shown = end;
-      if (shown >= totalPictures) document.getElementById('loadMore').style.display = 'none';
+    const end = Math.min(shown + batch, totalPictures);
+    for (let i = shown + 1; i <= end; i++) {
+      const img = document.createElement('img');
+      img.src = picturePath + i + ".jpg";
+      img.loading = "lazy";
+      img.alt = "Inside Biltmore picture " + i;
+      img.onclick = function() {
+        document.getElementById('lightboxImg').src = this.src;
+        document.getElementById('lightbox').style.display = 'flex';
+      };
+      gallery.appendChild(img);
     }
-
-    document.getElementById('loadMore').onclick = loadBatch;
-    loadBatch();
-  </script>
-
+    shown = end;
+    if (shown >= totalPictures) document.getElementById('loadBtn').style.display = 'none';
+  }
+  loadMore();
+</script>
 </body>
 </html>
