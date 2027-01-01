@@ -42,5 +42,87 @@
 	<a href="gatlinburg.html" style="display:inline-block; background:aqua; color:red; padding:12px 28px; border-radius:8px; text-decoration:none; font-family:Arial; box-shadow:0 5px 0 black;" onmousedown="this.style.transform='translateY(4px)'; this.style.boxShadow='0 1px 0 #1e7e34'" onmouseup="this.style.transform=''; this.style.boxShadow='0 5px 0 #1e7e34'">Gatlinburg</a>
 	
 	<a href="biltmore.html" style="display:inline-block; background:aqua; color:red; padding:12px 28px; border-radius:8px; text-decoration:none; font-family:Arial; box-shadow:0 5px 0 black;" onmousedown="this.style.transform='translateY(4px)'; this.style.boxShadow='0 1px 0 #1e7e34'" onmouseup="this.style.transform=''; this.style.boxShadow='0 5px 0 #1e7e34'">Biltmore Mansion</a>
+	
+	<style>
+  .carousel {
+    position:relative;
+    max-width:800px;
+    margin:20px auto;
+    overflow:hidden;
+    border:4px solid rgba(0,223,255,1.00);
+    border-radius:15px;
+  }
+  .slides { display:flex; transition:transform 0.6s ease; }
+  .slides img {
+    width:100%;
+    height:450px;
+    object-fit:cover;
+    flex-shrink:0;
+  }
+  .arrow {
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(255,0,4,1.00);
+    color:rgba(0,223,255,1.00);
+    border:2px solid rgba(0,223,255,1.00);
+    font-size:24px;
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    cursor:pointer;
+  }
+  .prev { left:15px; }
+  .next { right:15px; }
+  .dots { text-align:center; padding:12px; }
+  .dot {
+    display:inline-block;
+    width:14px;
+    height:14px;
+    margin:0 5px;
+    border-radius:50%;
+    background:rgba(0,223,255,0.4);
+    cursor:pointer;
+  }
+  .dot.active { background:rgba(0,223,255,1.00); }
+</style>
+
+<div class="carousel">
+  <div class="slides" id="slides">
+    <img src="images/R (1).jpeg">
+    <img src="images/jpeg_medium_202112291737-84f3bebd8c3b38d1dd2c101692adf666.jpeg">
+    <img src="images/Biltmore-House-Image-1.jpg">
+  </div>
+  <button class="arrow prev" onclick="moveSlide(-1)">&#10094;</button>
+  <button class="arrow next" onclick="moveSlide(1)">&#10095;</button>
+</div>
+<div class="dots" id="dots"></div>
+
+<script>
+  let current = 0;
+  const total = 3;
+  const slides = document.getElementById('slides');
+  const dotsBox = document.getElementById('dots');
+
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.onclick = () => goTo(i);
+    dotsBox.appendChild(dot);
+  }
+
+  function goTo(n) {
+    current = (n + total) % total;
+    slides.style.transform = `translateX(-${current * 100}%)`;
+    document.querySelectorAll('.dot').forEach((d, i) =>
+      d.classList.toggle('active', i === current));
+  }
+  function moveSlide(step) { goTo(current + step); }
+
+  goTo(0);
+  setInterval(() => moveSlide(1), 3000);
+</script>
+<div style="height:50px;"></div>
+	<p>I have been a little of everywhere. I have traveled to Paris and London back in the late 90s and in around 2022 I went to Amsterdam. I have recently been to Gatlinburg, the Biltmore Mansion, Natural Bridge, and Florida. I'm going to post all the pictures I have to this part of the site so that I can look back at them.&nbsp;</p>
 </body>
 </html>
