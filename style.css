@@ -255,3 +255,16 @@ body {
   transform:translate(4px, 4px);
   box-shadow:3px 3px 0 rgba(0,0,0,0.3);
 }
+
+.site-header {
+  display:block !important;
+  text-align:center !important;
+  justify-content:center !important;
+  border-bottom:none !important;
+}
+.site-header h1,
+.site-header p {
+  text-align:center !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
