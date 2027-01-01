@@ -5,7 +5,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dusty's Site</title>
-<link href="style.css" rel="stylesheet" type="text/css">
 <style>
 		body{
 	color: aqua;
@@ -31,13 +30,55 @@
 </head>
 
 <body>
+
 <header>Dustin Williams</header>
-<nav style="background:aqua; padding:15px; text-align:center;"> <a href="index.html" style="color: rgba(255,0,4,1); text-decoration: none; margin: 0 20px;">Home</a> <a href="contact.html" style="color: rgba(255,0,4,1); text-decoration: none; margin: 0 20px;">Vacations</a> <a href="contact.html" style="color: rgba(255,0,4,1); text-decoration: none; margin: 0 20px;">Interests&nbsp;</a><a href="contact.html" style="color: rgba(255,0,4,1); text-decoration: none; margin: 0 20px;">Rides&nbsp;</a><a href="dcs.html" style="color: rgba(255,0,4,1); text-decoration: none; margin: 0 20px;">DCS</a><a href="contact.html" style="color: rgba(255,0,4,1); text-decoration: none; margin: 0 20px;">Contact</a> </nav>
-<div style="display: flex; gap: 20px; align-items: flex-start;">
-  <img src="images/Dusty Profile.PNG" alt="Description of picture" width="300" class="img-fluid">
-  <p>Welcome to my world! This is going to be my outlet. My pad. My shit! Check out my vacations, interestes and my store below. Lots of information and pictures are available.&nbsp; &nbsp;</p>
-<p>&nbsp;</p>
-</div><h2 class="text-center">Check Dusty out!</h2>
+<nav style="background:aqua; padding:15px; text-align:center;"> <a href="index.html" style="color: rgba(255,0,4,1); text-decoration: none; margin: 0 20px;">Home</a> <a href="vacations.html" style="color: rgba(255,0,4,1); text-decoration: none; margin: 0 20px;">Vacations</a> <a href="interests.html" style="color: rgba(255,0,4,1); text-decoration: none; margin: 0 20px;">Interests&nbsp;</a><a href="rides.html" style="color: rgba(255,0,4,1); text-decoration: none; margin: 0 20px;">Rides&nbsp;</a><a href="dcs.html" style="color: rgba(255,0,4,1); text-decoration: none; margin: 0 20px;">DCS</a><a href="contact.html" style="color: rgba(255,0,4,1); text-decoration: none; margin: 0 20px;">Contact</a> </nav>
+<h2 class="text-center">These is My Current Ride...</h2>
+	<style>
+  body { background:rgba(255,0,4,1.00); font-family:Arial; }
+  .columns {
+    display:flex;
+    gap:20px;
+    max-width:1200px;
+    margin:0 auto;
+    padding:20px;
+  }
+  .column {
+    flex:1;
+    text-align:center;
+    border:3px solid rgba(0,223,255,1.00);
+    border-radius:12px;
+    padding:15px;
+  }
+  .column img {
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:8px;
+    display:block;
+  }
+  .column h2 { color:rgba(0,223,255,1.00); }
+  .column p { color:rgba(0,223,255,1.00); }
+    </style>
+
+<div class="columns">
+  <div class="column">
+    <img src="images/rides/IMG_5352.jpeg">
+    <h2>Red Infiniti Coupe 2021</h2>
+    <p>This is my current car. I've had it for a few years now. The farthest it has ever been is to Gatlinburg on a vacation. Jared drove it down there and I sat as a passenger.&nbsp;&nbsp;</p>
+  </div>
+  <div class="column">
+    <img src="images/rides/IMG_5350.jpeg">
+    <h2>50K!</h2>
+    <p>I paid around $50,000 for this car, making it the most expensive ride I have ever bought. I love it. However, I have not gotten to drive it as much as I would like because I had that seizure a few years back. I have been very cautious to drive since then. I am afraid I may have another one while driving. I may start driving again one day soon. I miss cruising around listening to music with the sunroof open.&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</p>
+  </div>
+  <div class="column">
+    <img src="images/rides/IMG_3643.jpg">
+    <h2>White Leather!</h2>
+    <p>It is quite fancy! It has white leather interior, a sunroof, two displays with sirius xm radio, climate control, and of course navigation!&nbsp; &nbsp; &nbsp;&nbsp;</p>
+  </div>
+</div>
+	
 </body>
 </html>
 
