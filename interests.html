@@ -231,6 +231,71 @@
 	
 	<!-- HTML !-->
 <button class="button-55" role="button">Video Games</button>
+	
+	<style>
+  .center-dropdown-wrap { text-align:center; margin:40px auto; }
+  .center-dropdown { position:relative; display:inline-block; }
+  .center-dropdown-btn {
+    background:rgba(255,255,255,0.06);
+    color:rgba(0,223,255,1.00);
+    font-family:"Balsamiq Sans", cursive, sans-serif;
+    font-size:22px;
+    font-weight:700;
+    text-transform:uppercase;
+    padding:14px 44px;
+    border:5px solid rgba(0,0,0,0.3);
+    border-radius:45px;
+    box-shadow:8px 8px 0 rgba(0,0,0,0.3);
+    cursor:pointer;
+    transition:all 0.22s;
+  }
+  .center-dropdown-btn:hover {
+    border-color:rgba(0,223,255,1.00);
+    background:rgba(255,255,255,0.14);
+    transform:translate(-2px,-2px);
+    box-shadow:10px 10px 0 rgba(0,0,0,0.3);
+  }
+  .center-dropdown-menu {
+    display:none;
+    position:absolute;
+    top:110%;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(255,0,4,1.00);
+    border:5px solid rgba(0,0,0,0.3);
+    border-radius:25px;
+    box-shadow:8px 8px 0 rgba(0,0,0,0.3);
+    padding:15px;
+    min-width:260px;
+    z-index:100;
+  }
+  .center-dropdown:hover .center-dropdown-menu { display:block; }
+  .center-dropdown-menu a {
+    display:block;
+    color:rgba(0,223,255,1.00);
+    font-family:"Balsamiq Sans", cursive, sans-serif;
+    font-size:19px;
+    font-weight:700;
+    text-decoration:none;
+    padding:12px 15px;
+    border-radius:20px;
+    text-align:center;
+  }
+  .center-dropdown-menu a:hover { background:rgba(255,255,255,0.14); }
+</style>
+
+<div class="center-dropdown-wrap">
+  <div class="center-dropdown">
+    <button class="center-dropdown-btn">Select a Hobbie &#9662;</button>
+    <div class="center-dropdown-menu">
+      <a href="golfing.html">Golfing</a>
+      <a href="coding.html">Coding</a>
+      <a href="zeldatotk.html">Zelda: Tear of the Kingdom</a>
+      <a href="zeldaoot.html">Zelda: Ocarina of Time</a>
+      <a href="gta.html">GTA 6</a>
+    </div>
+  </div>
+</div>
 
 
 </body>
