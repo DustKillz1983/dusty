@@ -1,0 +1,159 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dusty's Site</title>
+<style>
+		body{
+	color: rgba(0,223,255,1.00);
+	background-color: rgba(255,0,4,1.00);
+	font-size: xx-large;
+	text-align: center;
+		}
+	body header {
+	font-size: 100px;
+}
+    body nav {
+	color: rgba(255,0,4,1.00);
+}
+    body nav a {
+	color: rgba(255,0,4,1.00);
+	left: 50%;
+}
+    .img-fluid {
+	padding-left: 100px;
+	padding-top: 50px;
+}
+    </style>
+	<link rel="stylesheet" href="style.css">
+	
+</head>
+
+<body>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400&display=swap");
+
+  body {
+    background:rgba(255,0,4,1.00);
+    color:rgba(0,223,255,1.00);
+    font-family:"Balsamiq Sans", cursive, sans-serif;
+    margin:0;
+  }
+
+  .site-header {
+    text-align:center;
+    padding:35px 20px 10px;
+  }
+  .site-header h1 {
+    font-size:clamp(38px, 6vw, 60px);
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    line-height:1.05;
+    margin:0;
+    color:rgba(0,223,255,1.00);
+    text-shadow:5px 5px 0 rgba(0,0,0,0.3);
+  }
+  .site-header p {
+    margin-top:8px;
+    font-size:16px;
+    color:rgba(0,223,255,0.85);
+  }
+
+  .site-nav {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:18px;
+    padding:25px 20px 35px;
+  }
+  .nav-btn {
+    display:inline-block;
+    background:rgba(255,255,255,0.06);
+    color:rgba(0,223,255,1.00);
+    font-family:inherit;
+    font-size:20px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    text-decoration:none;
+    padding:12px 32px;
+    border:5px solid rgba(0,0,0,0.3);
+    border-radius:45px;
+    box-shadow:8px 8px 0 rgba(0,0,0,0.3);
+    transition:all 0.22s cubic-bezier(0.25, 0.85, 0.35, 1);
+  }
+  .nav-btn:hover {
+    border-color:rgba(0,223,255,1.00);
+    background:rgba(255,255,255,0.14);
+    transform:translate(-2px, -2px);
+    box-shadow:10px 10px 0 rgba(0,0,0,0.3);
+  }
+  .nav-btn:active {
+    transform:translate(4px, 4px);
+    box-shadow:3px 3px 0 rgba(0,0,0,0.3);
+  }
+</style>
+
+<header class="site-header">
+  <h1>Dusty's Website</h1>
+  <p>Welcome to my page</p>
+</header>
+
+<nav class="site-nav" id="site-nav"></nav>
+<script src="nav.js"></script>
+<div style="display: flex; gap: 20px; align-items: flex-start;">
+<style>
+  .carousel2{position:relative;max-width:800px;margin:20px auto;overflow:hidden;border:4px solid rgba(0,223,255,1.00);border-radius:15px}
+  .slides2{display:flex;transition:transform .6s ease}
+  .slides2 img{width:100%;height:450px;object-fit:cover;flex-shrink:0}
+  .arrow2{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,0,4,1.00);color:rgba(0,223,255,1.00);border:2px solid rgba(0,223,255,1.00);font-size:24px;width:45px;height:45px;border-radius:50%;cursor:pointer;z-index:2}
+  .prev2{left:15px}.next2{right:15px}
+  .dots2{text-align:center;padding:12px}
+  .dot2{display:inline-block;width:14px;height:14px;margin:0 5px;border-radius:50%;background:rgba(0,223,255,.4);cursor:pointer}
+  .dot2.active{background:rgba(0,223,255,1.00)}
+</style>
+
+<div class="carousel2">
+  <div class="slides2">
+    <img src="images/pets/IMG_9385.jpg">
+    <img src="images/pets/IMG_2445.jpg">
+    <img src="images/pets/71587333756__42B72E40-1CF3-4E6D-AE79-4539B0CFF769.jpg">
+    <img src="images/pets/IMG_0001.jpg">
+    
+  </div>
+  <button class="arrow2 prev2">&#10094;</button>
+  <button class="arrow2 next2">&#10095;</button>
+</div>
+<div class="dots2"></div>
+
+<script>
+document.querySelectorAll('.carousel2').forEach(function(box){
+  var slides = box.querySelector('.slides2');
+  var total = slides.children.length;
+  var dotsBox = box.nextElementSibling;
+  var current = 0, timer;
+  for (var i = 0; i < total; i++) {
+    var dot = document.createElement('span');
+    dot.className = 'dot2';
+    dot.dataset.index = i;
+    dot.onclick = function(){ goTo(+this.dataset.index); restart(); };
+    dotsBox.appendChild(dot);
+  }
+  function goTo(n){
+    current = (n + total) % total;
+    slides.style.transform = 'translateX(-' + (current * 100) + '%)';
+    dotsBox.querySelectorAll('.dot2').forEach(function(d, i){
+      d.classList.toggle('active', i === current);
+    });
+  }
+  function restart(){ clearInterval(timer); timer = setInterval(function(){ goTo(current + 1); }, 3000); }
+  box.querySelector('.prev2').onclick = function(){ goTo(current - 1); restart(); };
+  box.querySelector('.next2').onclick = function(){ goTo(current + 1); restart(); };
+  goTo(0); restart();
+});
+</script>
+</body>
+</html>
